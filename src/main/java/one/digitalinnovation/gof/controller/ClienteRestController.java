@@ -1,5 +1,6 @@
 package one.digitalinnovation.gof.controller;
 
+import one.digitalinnovation.gof.model.dto.ClienteDetalhesDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +31,7 @@ public class ClienteRestController {
 
 	@GetMapping
 	public ResponseEntity<Iterable<Cliente>> buscarTodos() {
+
 		return ResponseEntity.ok(clienteService.buscarTodos());
 	}
 
@@ -39,9 +41,9 @@ public class ClienteRestController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Cliente> inserir(@RequestBody Cliente cliente) {
-		clienteService.inserir(cliente);
-		return ResponseEntity.ok(cliente);
+	public ResponseEntity<ClienteDetalhesDTO> inserir(@RequestBody ClienteDetalhesDTO clienteDTO) {
+		ClienteDetalhesDTO resultado = clienteService.inserir(clienteDTO);
+		return ResponseEntity.ok(resultado);
 	}
 
 	@PutMapping("/{id}")
